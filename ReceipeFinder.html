@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipe Finder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        #searchInput {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        #searchBtn {
+            padding: 10px 20px;
+            background: #4CAF50;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        #searchBtn:hover {
+            background: #388E3C;
+        }
+        #results {
+            margin-top: 25px;
+            text-align: left;
+        }
+        .recipe {
+            background: #eafbe7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .recipe-title {
+            font-size: 1.2em;
+            color: #388E3C;
+            margin-bottom: 8px;
+        }
+        .recipe-ingredients {
+            font-size: 0.95em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Recipe Finder</h1>
+        <input type="text" id="searchInput" placeholder="Search for a recipe...">
+        <button id="searchBtn">Search</button>
+        <div id="results"></div>
+    </div>
+    <script>
+        const recipes = [
+          {
+            title: "Spaghetti Bolognese",
+            ingredients: ["spaghetti", "beef", "tomato", "onion", "garlic"],
+            instructions: "Cook spaghetti. Brown beef with onion and garlic. Add tomato. Combine and serve."
+          },
+          {
+            title: "Vegetable Stir Fry",
+            ingredients: ["broccoli", "carrot", "bell pepper", "soy sauce", "garlic"],
+            instructions: "Stir fry vegetables in oil. Add soy sauce and garlic. Serve hot."
+          },
+          {
+            title: "Chicken Salad",
+            ingredients: ["chicken", "lettuce", "tomato", "cucumber", "dressing"],
+            instructions: "Grill chicken. Chop veggies. Mix with dressing."
+          },
+          {
+            title: "Omelette",
+            ingredients: ["egg", "onion", "tomato", "cheese"],
+            instructions: "Beat eggs. Add veggies and cheese. Cook in pan."
+          },
+          {
+            title: "Pancakes",
+            ingredients: ["flour", "egg", "milk", "sugar", "butter"],
+            instructions: "Mix ingredients. Cook on griddle. Serve with butter."
+          }
+        ];
+
+        // Search for recipes that use ALL entered ingredients (comma separated)
+        function searchRecipes(query) {
+          const ingredients = query.toLowerCase().split(",").map(i => i.trim()).filter(i => i);
+          if (ingredients.length === 0) return [];
+          return recipes.filter(recipe =>
+            ingredients.every(ing => recipe.ingredients.map(x => x.toLowerCase()).includes(ing))
+          );
+        }
+
+        document.getElementById("searchBtn").addEventListener("click", () => {
+          const query = document.getElementById("searchInput").value.trim();
+          const resultsDiv = document.getElementById("results");
+          resultsDiv.innerHTML = "";
+          if (!query) {
+            resultsDiv.innerHTML = "<p>Please enter one or more ingredients, separated by commas.</p>";
+            return;
+          }
+          const found = searchRecipes(query);
+          if (found.length === 0) {
+            resultsDiv.innerHTML = "<p>No recipes found using all those ingredients.</p>";
+            return;
+          }
+          found.forEach(recipe => {
+            const recipeDiv = document.createElement("div");
+            recipeDiv.className = "recipe";
+            recipeDiv.innerHTML = `<div class='recipe-title'>${recipe.title}</div>
+              <div class='recipe-ingredients'><strong>Ingredients:</strong> ${recipe.ingredients.join(", ")}</div>
+              <div><strong>Instructions:</strong> ${recipe.instructions}</div>`;
+            resultsDiv.appendChild(recipeDiv);
+          });
+        });
+
+        document.getElementById("searchInput").addEventListener("keydown", function(e) {
+          if (e.key === "Enter") {
+            document.getElementById("searchBtn").click();
+          }
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
